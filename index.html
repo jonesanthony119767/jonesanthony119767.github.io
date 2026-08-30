@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 爬虫索引标签 -->
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>中文字幕成人乱码熟女_高清热播|全网影视聚合</title>
+    <meta name="description" content="中文字幕成人乱码熟女汇聚全网热门影视资源,院线同步更新,高清画质流畅播放,支持手机电脑平板多端同步,免费无广告,精彩内容一网打尽,即刻访问酷客影院,畅享极致观影体验。">
+    <meta name="keywords" content="酷客影院,酷客影院在线观看,酷客影院免费完整版,高清影视,免费电影,在线观影,热门剧集">
+    <style>
+        /* ===== 全局变量 ===== */
+        :root {
+            --primary: #7c5cfc;
+            --primary-light: #a18ffe;
+            --accent: #f59e0b;
+            --bg-deep: #0b0e1a;
+            --bg-mid: #111827;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #e2e8f0;
+            --text-sub: #94a3b8;
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --spacing: 80px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            line-height: 1.9;
+            font-size: 17px;
+            overflow-x: hidden;
+        }
+        canvas#bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        /* ===== 导航栏 ===== */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 72px;
+            background: rgba(11, 14, 26, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 1000;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--primary-light), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-menu a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--primary-light);
+        }
+        /* ===== Banner ===== */
+        #home {
+            min-height: 65vh;
+            height: auto;
+            padding: 120px 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #151b2e 0%, #0b0e1a 60%, #1a1035 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .banner-inner {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .banner-left {
+            flex: 1 1 440px;
+            animation: fadeUp 0.8s ease-out;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 30px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .banner-tag svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--accent);
+        }
+        .banner-left h1 {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+        .banner-left h1 span {
+            color: var(--primary-light);
+        }
+        .banner-desc {
+            color: rgba(226, 232, 240, 0.7);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            max-width: 480px;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .banner-tags .tag-pill {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 30px;
+            padding: 4px 14px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 92, 252, 0.35);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            padding: 12px 32px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+        }
+        .banner-right {
+            flex: 1 1 400px;
+            animation: fadeUp 1s ease-out 0.2s both;
+        }
+        .monitor {
+            background: #0d1117;
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        .monitor-top {
+            background: #1a1f2e;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-r {
+            background: #ff5f56;
+        }
+        .dot-y {
+            background: #ffbd2e;
+        }
+        .dot-g {
+            background: #27c93f;
+        }
+        .monitor-body {
+            display: flex;
+            padding: 20px;
+            gap: 16px;
+            min-height: 220px;
+            background: linear-gradient(135deg, #121828, #1a1035);
+        }
+        .monitor-side {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+        .monitor-side .item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+        .monitor-side .item .icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: rgba(124, 92, 252, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+        .monitor-center {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .monitor-center svg {
+            width: 120px;
+            height: 120px;
+        }
+        .monitor-stats {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            justify-content: center;
+        }
+        .monitor-stats .stat {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            justify-content: space-between;
+        }
+        .monitor-stats .stat b {
+            color: #fff;
+        }
+        /* ===== 核心优势 ===== */
+        #section-advantage {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #0b0e1a, #111827);
+            position: relative;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .section-header p {
+            color: var(--text-sub);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        .advantage-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .adv-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 40px 32px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .adv-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(124, 92, 252, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .adv-card .icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .adv-card .icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+        .adv-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .adv-card p {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        /* ===== 精选视频 ===== */
+        #section-video {
+            padding: 80px 20px;
+            background: #0f1522;
+        }
+        .video-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124, 92, 252, 0.4);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+        }
+        .video-thumbnail {
+            height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-thumbnail .cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+        .video-thumbnail .cat-tag svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--accent);
+        }
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 52px;
+            height: 52px;
+            background: rgba(124, 92, 252, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+        .play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--primary);
+        }
+        .play-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+            margin-left: 3px;
+        }
+        .video-duration {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: 12px;
+            color: #fff;
+        }
+        .video-info {
+            padding: 18px 20px 20px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 12px;
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 12px;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+            border-radius: 20px;
+            padding: 2px 10px;
+            font-size: 12px;
+        }
+        /* ===== 相关资讯 ===== */
+        #section-news {
+            padding: 80px 20px;
+            background: #0b0e1a;
+        }
+        .section-divider {
+            width: 48px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin: 16px auto 40px;
+        }
+        .news-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 1fr;
+            gap: 24px;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124, 92, 252, 0.4);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+        }
+        .news-date {
+            color: var(--primary-light);
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+            margin-bottom: 8px;
+        }
+        .news-summary {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+        }
+        .news-more {
+            margin-top: 16px;
+            color: var(--text-sub);
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-block;
+        }
+        .news-more:hover {
+            color: var(--primary-light);
+        }
+        /* ===== FAQ ===== */
+        #section-faq {
+            padding: 80px 20px;
+            background: #111827;
+        }
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .faq-item:hover {
+            border-color: rgba(124, 92, 252, 0.3);
+        }
+        .faq-q {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--primary-light);
+            font-size: 16px;
+            font-weight: 700;
+            text-align: left;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .faq-q:hover {
+            background: rgba(124, 92, 252, 0.05);
+        }
+        .faq-q i {
+            font-size: 18px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        .faq-q::after {
+            content: '+';
+            margin-left: auto;
+            font-size: 22px;
+            color: var(--text-sub);
+            transition: transform 0.3s;
+        }
+        .faq-item.open .faq-q::after {
+            transform: rotate(45deg);
+        }
+        .faq-a {
+            padding: 0 24px 20px 62px;
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.8;
+            display: none;
+        }
+        .faq-item.open .faq-a {
+            display: block;
+        }
+        .faq-a ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+        .faq-a li {
+            margin-bottom: 4px;
+        }
+        /* ===== 评论模块 ===== */
+        #section-comment {
+            padding: 80px 20px;
+            background: #0f1522;
+        }
+        .comment-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 32px;
+        }
+        .comment-form-area {
+            flex: 0 0 380px;
+        }
+        .comment-form {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 90px;
+        }
+        .comment-form input,
+        .comment-form textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+        .comment-form input:focus,
+        .comment-form textarea:focus {
+            border-color: var(--primary);
+        }
+        .comment-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        .comment-form button {
+            align-self: flex-start;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .comment-form button:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+        .comment-list-area {
+            flex: 1;
+        }
+        .comment-list {
+            max-height: 700px;
+            overflow-y: auto;
+            padding-right: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+        .cmt-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            transition: border-color 0.3s;
+        }
+        .cmt-item:hover {
+            border-color: rgba(124, 92, 252, 0.3);
+        }
+        .cmt-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .cmt-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .cmt-name {
+            font-weight: 600;
+            color: #fff;
+            font-size: 14px;
+        }
+        .cmt-date {
+            margin-left: auto;
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+        .cmt-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .cmt-tags span {
+            background: rgba(124, 92, 252, 0.15);
+            color: var(--primary-light);
+            border-radius: 12px;
+            padding: 1px 10px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .cmt-text {
+            color: rgba(226, 232, 240, 0.85);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .cmt-footer {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-sub);
+        }
+        .cmt-footer span {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: color 0.3s;
+        }
+        .cmt-footer span:hover {
+            color: var(--primary-light);
+        }
+        .comment-loadmore {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 13px;
+            padding: 16px 0 8px;
+        }
+        .comment-loadmore svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-sub);
+            display: inline-block;
+            margin-left: 2px;
+            vertical-align: -2px;
+        }
+        /* ===== 页脚 ===== */
+        footer {
+            background: #080a12;
+            padding: 48px 20px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+        .footer-copy {
+            color: var(--text-sub);
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        .footer-disclaimer {
+            color: rgba(148, 163, 184, 0.5);
+            font-size: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* ===== 动画 ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ===== 响应式 ===== */
+        @media (max-width: 992px) {
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form-area {
+                flex: 1 1 auto;
+            }
+            .banner-inner {
+                flex-direction: column;
+            }
+            .banner-right {
+                width: 100%;
+            }
+        }
+        @media (max-width: 768px) {
+            #home {
+                padding-top: 100px;
+            }
+            .banner-left h1 {
+                font-size: 30px;
+            }
+            .nav-menu {
+                gap: 14px;
+            }
+            .nav-menu a {
+                font-size: 13px;
+            }
+            .logo-text {
+                font-size: 16px;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-header h2 {
+                font-size: 26px;
+            }
+            .faq-a {
+                padding: 0 16px 16px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <div class="page-wrapper">
+        <!-- ===== 固定导航栏 ===== -->
+        <nav id="navbar">
+            <div class="nav-inner">
+                <a href="#home" class="logo" aria-label="酷客影院首页">
+                    <span class="logo-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l7 4.5-7 4.5z"/></svg>
+                    </span>
+                    <span class="logo-text">酷客影院</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#section-advantage">核心优势</a></li>
+                    <li><a href="#section-video">精选视频</a></li>
+                    <li><a href="#section-news">相关资讯</a></li>
+                    <li><a href="#section-faq">常见问题</a></li>
+                    <li><a href="#section-comment">留言</a></li>
+                </ul>
+            </div>
+        </nav>
+        <!-- ===== 首屏Banner ===== -->
+        <section id="home">
+            <div class="banner-inner">
+                <div class="banner-left">
+                    <span class="banner-tag">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2H22l-6 4.8 2.3 7.2-6.3-4.7-6.3 4.7L8 14 2 9.2h7.6z"/></svg>
+                        最新上线 · 高清热播
+                    </span>
+                    <h1>酷客影院<br><span>在线观看免费完整版</span></h1>
+                    <p class="banner-desc">热播影视剧、院线大片、经典动漫全都有，高清画质畅快观影，手机电脑多端同步，零广告打扰。</p>
+                    <div class="banner-tags">
+                        <span class="tag-pill">🔥 今日精选</span>
+                        <span class="tag-pill">📺 全网热播</span>
+                        <span class="tag-pill">🎬 4K超清</span>
+                        <span class="tag-pill">⚡ 极速播放</span>
+                    </div>
+                    <div class="banner-btns">
+                        <a href="#section-video" class="btn-primary">立即观影 <span>→</span></a>
+                        <a href="#section-advantage" class="btn-secondary">探索更多</a>
+                    </div>
+                </div>
+                <div class="banner-right">
+                    <div class="monitor">
+                        <div class="monitor-top">
+                            <span class="dot dot-r"></span>
+                            <span class="dot dot-y"></span>
+                            <span class="dot dot-g"></span>
+                            <span style="margin-left:8px;font-size:12px;color:rgba(255,255,255,0.5);">酷客影院 · 播放器</span>
+                        </div>
+                        <div class="monitor-body">
+                            <div class="monitor-side">
+                                <div class="item"><span class="icon">▶</span> 当前播放</div>
+                                <div class="item"><span class="icon">🎬</span> 热辣滚烫</div>
+                                <div class="item"><span class="icon">📺</span> 流浪地球2</div>
+                                <div class="item"><span class="icon">🎵</span> 经典原声</div>
+                            </div>
+                            <div class="monitor-center">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="48" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none"/>
+                                    <circle cx="60" cy="60" r="48" stroke="#7c5cfc" stroke-width="8" fill="none" stroke-dasharray="301.6" stroke-dashoffset="60.3" stroke-linecap="round"/>
+                                    <text x="60" y="65" text-anchor="middle" fill="#fff" font-size="20" font-weight="bold">80%</text>
+                                </svg>
+                                <span style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;">播放进度</span>
+                            </div>
+                            <div class="monitor-stats">
+                                <div class="stat"><span>画质</span><b>4K</b></div>
+                                <div class="stat"><span>帧率</span><b>60fps</b></div>
+                                <div class="stat"><span>音效</span><b>杜比</b></div>
+                                <div class="stat"><span>延迟</span><b>18ms</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 核心优势模块 ===== -->
+        <section id="section-advantage">
+            <div class="section-header">
+                <h2>为什么选择酷客影院？</h2>
+                <p>六大核心优势，打造极致观影体验</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="adv-card">
+                    <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></div>
+                    <h3>海量正版片库</h3>
+                    <p>覆盖院线电影、热播剧集、经典动漫与综艺，全网热门资源一站收录，每日持续更新。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+                    <h3>高清画质体验</h3>
+                    <p>支持1080P/4K超清播放，智能根据网络自适应画质，流畅清晰不卡顿，帧帧入人心。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></div>
+                    <h3>多端同步无间</h3>
+                    <p>手机、平板、电脑、电视随心切换，观影进度跨设备同步，随时随地接着看。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z"/></svg></div>
+                    <h3>免费无广告</h3>
+                    <p>告别冗长片头广告与弹窗骚扰，完整正片一气呵成，让你沉浸在纯粹的影视世界。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="icon"><svg viewBox="0 0 24 24"><path d="M18 2h-8L4 8v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-6 15v-2h4v2h-4zm4-4h-4V9h4v4zm-6-6V5l-5 5h5V7z"/></svg></div>
+                    <h3>智能推荐</h3>
+                    <p>AI算法深度分析你的观影偏好，精准推荐专属片单，每次打开都是惊喜。</p>
+                </div>
+                <div class="adv-card">
+                    <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+                    <h3>极速稳定</h3>
+                    <p>全球CDN节点加速，秒级起播不等待，高峰期依旧稳定播放，流畅体验无压力。</p>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 精选视频模块 ===== -->
+        <section id="section-video">
+            <div class="section-header">
+                <h2>精选<span style="color:var(--primary-light);">热播</span>视频</h2>
+                <p>编辑精选好评大片，喜欢哪部点开就能看</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#e74c3c,#f7b733);">
+                        <span class="cat-tag"><svg viewBox="0 0 24 24"><path d="M12 2l10 20H2z"/></svg> 热播</span>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">2h 09m</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">热辣滚烫</h3>
+                        <p class="video-desc">乐莹通过拳击改变人生的励志故事，贾玲自导自演，热血又温情。</p>
+                        <div class="video-meta"><span>👁 128.6万</span><span>👍 4.2万</span></div>
+                        <div class="video-tags"><span class="tag-video">独播</span><span class="tag">喜剧</span><span class="tag">励志</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#0f0c29,#302b63);">
+                        <span class="cat-tag"><svg viewBox="0 0 24 24"><path d="M12 2l10 20H2z"/></svg> 科幻</span>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">2h 53m</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">流浪地球2</h3>
+                        <p class="video-desc">太阳危机来袭，人类开启流浪地球计划，硬核科幻史诗盛宴。</p>
+                        <div class="video-meta"><span>👁 356.2万</span><span>👍 8.7万</span></div>
+                        <div class="video-tags"><span class="tag-video">高分</span><span class="tag">科幻</span><span class="tag">史诗</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#2d1b4e,#1a1a2e);">
+                        <span class="cat-tag"><svg viewBox="0 0 24 24"><path d="M12 2l10 20H2z"/></svg> 悬疑</span>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">2h 39m</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">满江红</h3>
+                        <p class="video-desc">南宋绍兴年间，岳飞死后四年，金国使者遇刺谜案层层展开。</p>
+                        <div class="video-meta"><span>👁 289.3万</span><span>👍 6.1万</span></div>
+                        <div class="video-tags"><span class="tag-video">口碑</span><span class="tag">历史</span><span class="tag">悬疑</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#1b4332,#40916c);">
+                        <span class="cat-tag"><svg viewBox="0 0 24 24"><path d="M12 2l10 20H2z"/></svg> 动画</span>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">2h 48m</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">长安三万里</h3>
+                        <p class="video-desc">安史之乱后，高适回忆与李白的一生情谊，大唐盛景徐徐展开。</p>
+                        <div class="video-meta"><span>👁 198.7万</span><span>👍 5.3万</span></div>
+                        <div class="video-tags"><span class="tag-video">国漫</span><span class="tag">历史</span><span class="tag">感人</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#5f0f40,#9a4d7e);">
+                        <span class="cat-tag"><svg viewBox="0 0 24 24"><path d="M12 2l10 20H2z"/></svg> 犯罪</span>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">2h 10m</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">孤注一掷</h3>
+                        <p class="video-desc">程序员潘生与模特安娜被卷入境外诈骗集团，挣扎逃生的暗黑故事。</p>
+                        <div class="video-meta"><span>👁 245.9万</span><span>👍 3.8万</span></div>
+                        <div class="video-tags"><span class="tag-video">爆款</span><span class="tag">犯罪</span><span class="tag">现实</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#0a2463,#3e92cc);">
+                        <span class="cat-tag"><svg viewBox="0 0 24 24"><path d="M12 2l10 20H2z"/></svg> 悬疑</span>
+                        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+                        <span class="video-duration">2h 01m</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">消失的她</h3>
+                        <p class="video-desc">何非的妻子在结婚周年旅行中离奇消失，谜底扑朔迷离扭曲窒息。</p>
+                        <div class="video-meta"><span>👁 312.4万</span><span>👍 6.9万</span></div>
+                        <div class="video-tags"><span class="tag-video">话题</span><span class="tag">悬疑</span><span class="tag">反转</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 相关资讯模块 ===== -->
+        <section id="section-news">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p>影视行业最新动态，一手掌握</p>
+            </div>
+            <div class="section-divider"></div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <span class="news-date">2026-02-26</span>
+                    <h3 class="news-title">2026年春节档票房成绩单出炉</h3>
+                    <p class="news-summary">今年春节档总票房突破80亿元，创历史同期新高，观影人次达1.6亿。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <span class="news-date">2026-02-20</span>
+                    <h3 class="news-title">国产科幻电影特效技术迎来新突破</h3>
+                    <p class="news-summary">本土视效团队自研渲染系统，将制作成本降低30%，画面质感大幅提升。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <span class="news-date">2026-02-14</span>
+                    <h3 class="news-title">青年导演扶持计划助力新人破圈</h3>
+                    <p class="news-summary">多家影视公司联合发起青年导演扶持计划，首批10个项目已获投资。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <span class="news-date">2026-02-08</span>
+                    <h3 class="news-title">经典老片修复重映引发怀旧热潮</h3>
+                    <p class="news-summary">多部经典老片以4K修复版本重登大银幕，年轻观众占比超四成。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <span class="news-date">2026-01-28</span>
+                    <h3 class="news-title">流媒体平台用户观看行为报告发布</h3>
+                    <p class="news-summary">报告显示，用户日均观看时长达到2.5小时，手机端占比持续攀升。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <span class="news-date">2026-01-15</span>
+                    <h3 class="news-title">电影配乐大师班在京举办</h3>
+                    <p class="news-summary">多位知名作曲家现场分享创作心得，探讨影视音乐的未来发展方向。</p>
+                    <a href="#" class="news-more">查看详情 →</a>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 常见问题模块 ===== -->
+        <section id="section-faq">
+            <div class="section-header">
+                <h2>常见问题</h2>
+                <p>关于影视作品的冷知识，你可能想知道</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button class="faq-q"><i class="fa-solid fa-film"></i>《肖申克的救赎》中安迪在广播室播放的是什么乐曲？</button>
+                    <div class="faq-a">
+                        <ul>
+                            <li>播放的是莫扎特歌剧《费加罗的婚礼》中的咏叹调「Che soave zeffiretto」</li>
+                            <li>这段场景为编剧弗兰克·达拉邦特的原创改编，原著小说中并不存在</li>
+                            <li>安迪冒着被关禁闭的风险播放音乐，展现对精神自由的追求</li>
+                            <li>囚犯们驻足聆听的画面成为影史经典，象征艺术的力量</li>
+                            <li>该场景在IMDb影史经典片段投票中常年位列前五</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><i class="fa-solid fa-question-circle"></i>《盗梦空间》结尾陀螺到底停没停？</button>
+                    <div class="faq-a">
+                        <ul>
+                            <li>诺兰导演刻意模糊处理，陀螺在最后画面仍在旋转，随即黑屏</li>
+                            <li>影迷通过观察柯布手指是否戴戒指来判断梦境与现实</li>
+                            <li>诺兰曾回应：对柯布来说，那已不重要，因为他选择了放下</li>
+                            <li>这一开放式结局成为影史最著名的结局讨论之一</li>
+                            <li>多版本分析中，诺兰实际拍摄了陀螺倒下的完整版本，但被剪掉</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><i class="fa-solid fa-users"></i>《泰坦尼克号》中露丝的角色有真实原型吗？</button>
+                    <div class="faq-a">
+                        <ul>
+                            <li>原型之一是美国实业家约翰·雅各布·阿斯特的妻子Madeleine Tallmadge Astor</li>
+                            <li>露丝的故事综合了多位泰坦尼克号女性幸存者的真实经历</li>
+                            <li>卡梅隆创作时虚构了罗丝与杰克的爱情主线</li>
+                            <li>老年露丝的形象受英国记者Elizabeth Shutes的日记启发</li>
+                            <li>影片中露丝的姓氏在创作时几经修改，最终定为Dawson</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><i class="fa-solid fa-running"></i>《阿甘正传》里阿甘跑步穿越全美的情节有原型吗？</button>
+                    <div class="faq-a">
+                        <ul>
+                            <li>灵感源自1980年代美国兴起的慢跑文化热潮</li>
+                            <li>部分场景参考了跑步爱好者Louis Michael Figueroa的真实事迹</li>
+                            <li>阿甘三次横跨美国的设定属于艺术虚构，但继承了美国长途徒步传统</li>
+                            <li>导演泽米吉斯希望通过这一情节象征美国人寻找自我的精神历程</li>
+                            <li>该段拍摄耗时数月，汤姆·汉克斯亲自完成了大部分跑步镜头</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><i class="fa-solid fa-mask"></i>《教父》中维托·柯里昂的造型是如何设计的？</button>
+                    <div class="faq-a">
+                        <ul>
+                            <li>马龙·白兰度在口腔内塞入棉花，改变了脸颊轮廓线条</li>
+                            <li>传奇化妆师Dick Smith定制了老年妆容效果，包括眼袋和皱纹</li>
+                            <li>白兰度特意压低声线，模仿黑帮大佬低沉的说话方式</li>
+                            <li>服装组设计了宽肩西装，让白兰度的体型显得更加魁梧威严</li>
+                            <li>整体造型帮助白兰度塑造了影史最具代表性的黑手党教父形象</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q"><i class="fa-solid fa-spa"></i>《千与千寻》中汤婆婆和钱婆婆有何象征意义？</button>
+                    <div class="faq-a">
+                        <ul>
+                            <li>这对双胞胎姐妹代表人性的两极——物质欲望与精神世界</li>
+                            <li>汤婆婆象征对金钱和权力的贪婪追求，住在奢华的油屋</li>
+                            <li>钱婆婆则代表简朴与宁静，居住在偏远的沼底小屋</li>
+                            <li>宫崎骏借此批判了日本泡沫经济时代的社会价值扭曲</li>
+                            <li>两姐妹的对比暗喻了人生不同选择带来的不同命运</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 评论留言模块 ===== -->
+        <section id="section-comment">
+            <div class="section-header">
+                <h2>用户留言</h2>
+                <p>听听影迷们怎么说</p>
+            </div>
+            <div class="section-divider"></div>
+            <div class="comment-wrapper">
+                <div class="comment-form-area">
+                    <div class="comment-form">
+                        <input type="text" placeholder="你的昵称" maxlength="16" aria-label="你的昵称">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..." aria-label="留言内容"></textarea>
+                        <button type="button"><span>↑</span> 发布留言</button>
+                    </div>
+                </div>
+                <div class="comment-list-area">
+                    <div class="comment-list" id="commentList">
+                        <!-- 评论1 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">追</span>
+                                <span class="cmt-name">追剧小达人</span>
+                                <span class="cmt-date">2026-02-28 23:45</span>
+                            </div>
+                            <div class="cmt-tags"><span>🔥 热议</span></div>
+                            <p class="cmt-text">昨晚熬夜看完了《热辣滚烫》，贾玲的演技真的让人眼前一亮，最后那场拳击赛看得我热泪盈眶！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 568</span><span>💬 32</span></div>
+                        </div>
+                        <!-- 评论2 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">影</span>
+                                <span class="cmt-name">影视风向标</span>
+                                <span class="cmt-date">2026-02-28 22:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 观点</span></div>
+                            <p class="cmt-text">酷客影院的4K画质是真的顶，大屏观看体验绝佳，配合杜比音效就像在影院一样。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 423</span><span>💬 28</span></div>
+                        </div>
+                        <!-- 评论3 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">深</span>
+                                <span class="cmt-name">深夜观影人</span>
+                                <span class="cmt-date">2026-02-28 21:12</span>
+                            </div>
+                            <div class="cmt-tags"><span>⏰ 催更</span></div>
+                            <p class="cmt-text">求更新《流浪地球3》的上映时间！第一部第二部都刷烂了，就等第三部了！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 789</span><span>💬 56</span></div>
+                        </div>
+                        <!-- 评论4 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">吃</span>
+                                <span class="cmt-name">吃瓜群众</span>
+                                <span class="cmt-date">2026-02-28 19:50</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">这个平台的资源更新速度也太快了吧，昨晚刚上映的今天竟然就有了，真是绝了！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 321</span><span>💬 15</span></div>
+                        </div>
+                        <!-- 评论5 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">理</span>
+                                <span class="cmt-name">理性影迷</span>
+                                <span class="cmt-date">2026-02-28 18:05</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎯 理性</span></div>
+                            <p class="cmt-text">剧情讨论区氛围真的很好，没有无脑喷子，都是理性分析，大家都好有才。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 245</span><span>💬 14</span></div>
+                        </div>
+                        <!-- 评论6 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">小</span>
+                                <span class="cmt-name">小鹿乱撞</span>
+                                <span class="cmt-date">2026-02-28 16:42</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">《消失的她》反转真的绝，看完跟朋友讨论了半个小时，太爽了，推荐！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 634</span><span>💬 41</span></div>
+                        </div>
+                        <!-- 评论7 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">豆</span>
+                                <span class="cmt-name">豆包看电影</span>
+                                <span class="cmt-date">2026-02-28 14:20</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎬 热门</span></div>
+                            <p class="cmt-text">希望增加一个「续集提醒」功能，关注的剧出续集了直接推送通知，不用自己天天查。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 198</span><span>💬 22</span></div>
+                        </div>
+                        <!-- 评论8 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">漫</span>
+                                <span class="cmt-name">漫游地球</span>
+                                <span class="cmt-date">2026-02-28 11:08</span>
+                            </div>
+                            <div class="cmt-tags"><span>😄 催更</span></div>
+                            <p class="cmt-text">《长安三万里》的国漫质感绝了，希望多来点这种题材，大唐风华太迷人了！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 456</span><span>💬 19</span></div>
+                        </div>
+                        <!-- 评论9 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">看</span>
+                                <span class="cmt-name">看剧小肥虾</span>
+                                <span class="cmt-date">2026-02-28 09:33</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 观点</span></div>
+                            <p class="cmt-text">相比其他平台，这里的字幕翻译质量真的高，没有那种生硬的机翻感，好评！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 287</span><span>💬 11</span></div>
+                        </div>
+                        <!-- 评论10 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">夜</span>
+                                <span class="cmt-name">夜风微凉</span>
+                                <span class="cmt-date">2026-02-28 08:15</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">昨晚在地铁上用手机看《流浪地球2》，4G网络完全不卡，极速播放真是稳。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 167</span><span>💬 9</span></div>
+                        </div>
+                        <!-- 评论11 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">影</span>
+                                <span class="cmt-name">影子刺客</span>
+                                <span class="cmt-date">2026-02-27 23:22</span>
+                            </div>
+                            <div class="cmt-tags"><span>🔥 热议</span></div>
+                            <p class="cmt-text">《满江红》的叙事节奏太好了，反转再反转，张艺谋导演的功力还是在的。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 354</span><span>💬 27</span></div>
+                        </div>
+                        <!-- 评论12 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">酷</span>
+                                <span class="cmt-name">酷酷的土豆</span>
+                                <span class="cmt-date">2026-02-27 21:40</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 理性</span></div>
+                            <p class="cmt-text">用酷客影院看了半年多，从没看过广告，体验真的比好多所谓「免费」平台良心多了。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 512</span><span>💬 33</span></div>
+                        </div>
+                        <!-- 评论13 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">墨</span>
+                                <span class="cmt-name">墨语无声</span>
+                                <span class="cmt-date">2026-02-27 19:18</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">请问有没有人知道《孤注一掷》里那个程序员角色最后怎么样了？感觉结尾有点突然。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 134</span><span>💬 45</span></div>
+                        </div>
+                        <!-- 评论14 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">青</span>
+                                <span class="cmt-name">青柠气泡水</span>
+                                <span class="cmt-date">2026-02-27 17:05</span>
+                            </div>
+                            <div class="cmt-tags"><span>😄 好评</span></div>
+                            <p class="cmt-text">推荐页的片单越来越懂我了，前天刚看完《热辣滚烫》，今天就给我推了贾玲的旧片。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 276</span><span>💬 13</span></div>
+                        </div>
+                        <!-- 评论15 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">旅</span>
+                                <span class="cmt-name">旅行の猫</span>
+                                <span class="cmt-date">2026-02-27 14:50</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎬 热门</span></div>
+                            <p class="cmt-text">手机App和电视端同步记录进度这点太方便了，卧室看到一半去客厅继续接着看。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 198</span><span>💬 10</span></div>
+                        </div>
+                        <!-- 评论16 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">奶</span>
+                                <span class="cmt-name">奶黄包</span>
+                                <span class="cmt-date">2026-02-27 12:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>⏰ 催更</span></div>
+                            <p class="cmt-text">《消失的她》到底有没有续集啊？导演透露过可能有唐探宇宙联动，是真的吗？</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 167</span><span>💬 38</span></div>
+                        </div>
+                        <!-- 评论17 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">大</span>
+                                <span class="cmt-name">大河马</span>
+                                <span class="cmt-date">2026-02-27 10:18</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎯 观点</span></div>
+                            <p class="cmt-text">希望多收录一些经典老片，比如《教父》《肖申克的救赎》这种，高清修复版更好。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 223</span><span>💬 16</span></div>
+                        </div>
+                        <!-- 评论18 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">微</span>
+                                <span class="cmt-name">微光城市</span>
+                                <span class="cmt-date">2026-02-27 08:05</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">评论区的大家都好温柔，提问都有热心的解答，氛围太棒了！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 89</span><span>💬 7</span></div>
+                        </div>
+                        <!-- 评论19 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">今</span>
+                                <span class="cmt-name">今天也爱剧</span>
+                                <span class="cmt-date">2026-02-26 23:55</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 讨论</span></div>
+                            <p class="cmt-text">感觉《长安三万里》的美术风格可以做成一个系列，敦煌壁画题材也很适合。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 142</span><span>💬 12</span></div>
+                        </div>
+                        <!-- 评论20 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">艾</span>
+                                <span class="cmt-name">艾玛不吐槽</span>
+                                <span class="cmt-date">2026-02-26 21:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>😄 热议</span></div>
+                            <p class="cmt-text">多端同步真的救命，在公司午休看片，回家路上地铁接着看，无缝衔接。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 201</span><span>💬 8</span></div>
+                        </div>
+                        <!-- 评论21 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">苏</span>
+                                <span class="cmt-name">苏苏不吃辣</span>
+                                <span class="cmt-date">2026-02-26 18:45</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎬 观点</span></div>
+                            <p class="cmt-text">希望增加一个「倍速记忆」功能，1.5倍速看剧，切换设备后倍速设置能自动保存。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 156</span><span>💬 21</span></div>
+                        </div>
+                        <!-- 评论22 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">橙</span>
+                                <span class="cmt-name">橙汁不加糖</span>
+                                <span class="cmt-date">2026-02-26 15:20</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">《流浪地球2》的MOSS到底是不是反派？看了三遍还是有好多细节没看懂。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 98</span><span>💬 43</span></div>
+                        </div>
+                        <!-- 评论23 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">疾</span>
+                                <span class="cmt-name">疾风剑豪</span>
+                                <span class="cmt-date">2026-02-26 12:10</span>
+                            </div>
+                            <div class="cmt-tags"><span>🔥 热门</span></div>
+                            <p class="cmt-text">用酷客影院补完了《教父》三部曲，男人必看经典，每一帧都值得品味。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 345</span><span>💬 18</span></div>
+                        </div>
+                        <!-- 评论24 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">星</span>
+                                <span class="cmt-name">星河滚烫</span>
+                                <span class="cmt-date">2026-02-26 09:25</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">无广告真的yyds！看别的平台广告比剧还长，酷客影院太良心了。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 522</span><span>💬 25</span></div>
+                        </div>
+                        <!-- 评论25 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">半</span>
+                                <span class="cmt-name">半夏微凉</span>
+                                <span class="cmt-date">2026-02-25 22:40</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎯 理性</span></div>
+                            <p class="cmt-text">希望评论区增加一个「剧透预警」的折叠功能，这样讨论剧情时就方便多了。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 87</span><span>💬 14</span></div>
+                        </div>
+                        <!-- 评论26 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">海</span>
+                                <span class="cmt-name">海盐芝士</span>
+                                <span class="cmt-date">2026-02-25 20:15</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">《泰坦尼克号》25周年重映在酷客也有，重温经典依然哭成狗。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 189</span><span>💬 9</span></div>
+                        </div>
+                        <!-- 评论27 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">追</span>
+                                <span class="cmt-name">追剧不熬夜</span>
+                                <span class="cmt-date">2026-02-25 18:05</span>
+                            </div>
+                            <div class="cmt-tags"><span>⏰ 催更</span></div>
+                            <p class="cmt-text">跪求《让子弹飞》的4K修复版！这部电影值得最好的画质！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 267</span><span>💬 11</span></div>
+                        </div>
+                        <!-- 评论28 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">青</span>
+                                <span class="cmt-name">青云之上</span>
+                                <span class="cmt-date">2026-02-25 14:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 观点</span></div>
+                            <p class="cmt-text">剧集排序可以增加「豆瓣评分」维度吗？每次都要自己切出去查评分再回来找。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 112</span><span>💬 18</span></div>
+                        </div>
+                        <!-- 评论29 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">北</span>
+                                <span class="cmt-name">北岛余音</span>
+                                <span class="cmt-date">2026-02-25 11:45</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">看到很多人推荐来酷客影院，果然名不虚传，资源全且更新快，五星好评。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 88</span><span>💬 5</span></div>
+                        </div>
+                        <!-- 评论30 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">洛</span>
+                                <span class="cmt-name">洛洛可</span>
+                                <span class="cmt-date">2026-02-25 09:20</span>
+                            </div>
+                            <div class="cmt-tags"><span>🔥 热议</span></div>
+                            <p class="cmt-text">希望增加「弹幕功能」！有些电影适合开着弹幕看，更有氛围感。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 178</span><span>💬 26</span></div>
+                        </div>
+                        <!-- 评论31 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">月</span>
+                                <span class="cmt-name">月亮不营业</span>
+                                <span class="cmt-date">2026-02-24 23:50</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">每次看完电影来评论区看看大家的解读，总会发现不少自己忽略的细节，真有意思。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 96</span><span>💬 13</span></div>
+                        </div>
+                        <!-- 评论32 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">季</span>
+                                <span class="cmt-name">季风掠过</span>
+                                <span class="cmt-date">2026-02-24 21:35</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎬 热门</span></div>
+                            <p class="cmt-text">《满江红》的OST也太有感觉了，跪求酷客出一个影视原声专区！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 234</span><span>💬 8</span></div>
+                        </div>
+                        <!-- 评论33 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">小</span>
+                                <span class="cmt-name">小桥流水</span>
+                                <span class="cmt-date">2026-02-24 19:00</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎯 理性</span></div>
+                            <p class="cmt-text">建议在影片详情页加一个「关联推荐」板块，比如看了《流浪地球2》可以推荐更多科幻片。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 145</span><span>💬 16</span></div>
+                        </div>
+                        <!-- 评论34 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">鹿</span>
+                                <span class="cmt-name">鹿鸣呦呦</span>
+                                <span class="cmt-date">2026-02-24 16:20</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">客服响应速度很快，周末反馈了一个播放问题，五分钟就解决了，赞一个。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 76</span><span>💬 6</span></div>
+                        </div>
+                        <!-- 评论35 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">白</span>
+                                <span class="cmt-name">白泽</span>
+                                <span class="cmt-date">2026-02-24 13:55</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 观点</span></div>
+                            <p class="cmt-text">期待酷客上线「迷你剧」专区，最近在追几部短剧，质量意外地好。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 203</span><span>💬 12</span></div>
+                        </div>
+                        <!-- 评论36 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">江</span>
+                                <span class="cmt-name">江南烟雨</span>
+                                <span class="cmt-date">2026-02-24 11:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">《千与千寻》的深刻寓意值得反复品味，每次看都有不同的感受，经典就是经典。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 168</span><span>💬 10</span></div>
+                        </div>
+                        <!-- 评论37 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">闲</span>
+                                <span class="cmt-name">闲云野鹤</span>
+                                <span class="cmt-date">2026-02-24 09:10</span>
+                            </div>
+                            <div class="cmt-tags"><span>😄 热议</span></div>
+                            <p class="cmt-text">用了酷客以后，其他视频App都卸载了，一个平台解决所有观影需求。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 289</span><span>💬 14</span></div>
+                        </div>
+                        <!-- 评论38 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">阿</span>
+                                <span class="cmt-name">阿白啊</span>
+                                <span class="cmt-date">2026-02-23 22:40</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎬 热门</span></div>
+                            <p class="cmt-text">希望评论区支持发图片，有些截图想直接发出来讨论，会方便很多。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 67</span><span>💬 9</span></div>
+                        </div>
+                        <!-- 评论39 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">木</span>
+                                <span class="cmt-name">木子李</span>
+                                <span class="cmt-date">2026-02-23 20:15</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">喜欢那个「灵感推荐」功能，每次随便点开一个都能发现宝藏电影。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 78</span><span>💬 4</span></div>
+                        </div>
+                        <!-- 评论40 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">夏</span>
+                                <span class="cmt-name">夏天的风</span>
+                                <span class="cmt-date">2026-02-23 18:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 讨论</span></div>
+                            <p class="cmt-text">不知道大家有没有注意到「最近观看记录」里加个「只看未看完」的筛选？</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 54</span><span>💬 11</span></div>
+                        </div>
+                        <!-- 评论41 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">科</span>
+                                <span class="cmt-name">科普小能手</span>
+                                <span class="cmt-date">2026-02-23 15:45</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎯 理性</span></div>
+                            <p class="cmt-text">《孤注一掷》里那些诈骗手段很多都有真实案例依据，强烈推荐给家里长辈看看。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 567</span><span>💬 35</span></div>
+                        </div>
+                        <!-- 评论42 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">夜</span>
+                                <span class="cmt-name">夜空中最亮的星</span>
+                                <span class="cmt-date">2026-02-23 13:20</span>
+                            </div>
+                            <div class="cmt-tags"><span>😄 催更</span></div>
+                            <p class="cmt-text">《流浪地球2》的纪录片什么时候上？想看幕后花絮，建模过程一定超帅。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 134</span><span>💬 6</span></div>
+                        </div>
+                        <!-- 评论43 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">如</span>
+                                <span class="cmt-name">如梦令</span>
+                                <span class="cmt-date">2026-02-23 10:50</span>
+                            </div>
+                            <div class="cmt-tags"><span>❤️ 好评</span></div>
+                            <p class="cmt-text">酷客的「精选片单」栏目每次更新都让人惊喜，质量很高，编辑品味在线。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 92</span><span>💬 7</span></div>
+                        </div>
+                        <!-- 评论44 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">听</span>
+                                <span class="cmt-name">听风说</span>
+                                <span class="cmt-date">2026-02-22 23:25</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">希望增加「跳过片头片尾」的智能识别功能，追剧党福音。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 178</span><span>💬 15</span></div>
+                        </div>
+                        <!-- 评论45 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">望</span>
+                                <span class="cmt-name">望舒</span>
+                                <span class="cmt-date">2026-02-22 20:40</span>
+                            </div>
+                            <div class="cmt-tags"><span>🎬 热门</span></div>
+                            <p class="cmt-text">在酷客补完了《长安三万里》，片尾的诗歌串烧差点就跟着背出来了，制作组有心了。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 145</span><span>💬 8</span></div>
+                        </div>
+                        <!-- 评论46 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">独</span>
+                                <span class="cmt-name">独坐幽篁</span>
+                                <span class="cmt-date">2026-02-22 17:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>📊 观点</span></div>
+                            <p class="cmt-text">建议上线「一起看」功能，异地朋友同步开黑看电影，想想就美滋滋。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 267</span><span>💬 32</span></div>
+                        </div>
+                        <!-- 评论47 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">阿</span>
+                                <span class="cmt-name">阿叁</span>
+                                <span class="cmt-date">2026-02-22 14:15</span>
+                            </div>
+                            <div class="cmt-tags"><span>🔥 热议</span></div>
+                            <p class="cmt-text">《消失的她》结尾那段BGM配合画面绝了，看完一晚上没睡好，后劲太大。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 456</span><span>💬 21</span></div>
+                        </div>
+                        <!-- 评论48 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">南</span>
+                                <span class="cmt-name">南来北往</span>
+                                <span class="cmt-date">2026-02-22 11:05</span>
+                            </div>
+                            <div class="cmt-tags"><span>💬 讨论</span></div>
+                            <p class="cmt-text">酷客的「新片速递」频道的更新速度实在感人，昨天刚上映今天就看到了。</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 189</span><span>💬 9</span></div>
+                        </div>
+                        <!-- 评论49 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">吧</span>
+                                <span class="cmt-name">吧啦吧啦</span>
+                                <span class="cmt-date">2026-02-22 08:40</span>
+                            </div>
+                            <div class="cmt-tags"><span>😄 好评</span></div>
+                            <p class="cmt-text">作为一个电影专业学生，酷客的资料很全，冷门独立电影也有收录，太棒了！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 123</span><span>💬 8</span></div>
+                        </div>
+                        <!-- 评论50 -->
+                        <div class="cmt-item">
+                            <div class="cmt-header">
+                                <span class="cmt-avatar">今</span>
+                                <span class="cmt-name">今晚打老虎</span>
+                                <span class="cmt-date">2026-02-21 23:30</span>
+                            </div>
+                            <div class="cmt-tags"><span>⏰ 催更</span></div>
+                            <p class="cmt-text">希望《三体》电视剧能同步上线酷客，大刘的作品必须支持一下！</p>
+                            <div class="cmt-footer"><span>回复</span><span>👍 345</span><span>💬 17</span></div>
+                        </div>
+                    </div>
+                    <div class="comment-loadmore">向下滑动查看更多留言 <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== 页脚 ===== -->
+        <footer>
+            <div class="footer-inner">
+                <div class="footer-logo">🎬 酷客影院</div>
+                <p class="footer-copy">© 2026 酷客影院 All rights reserved. 本站所有内容来源于网络公开资源，仅供技术学习交流。</p>
+                <p class="footer-disclaimer">免责声明：本站不提供任何资源的存储及制作服务，所有影视资源均来自互联网公开引用内容。如你喜欢，请支持正版。如有侵犯您的合法权益，请联系我们删除处理。</p>
+            </div>
+        </footer>
+    </div>
+    <!-- ===== 粒子背景 Canvas 脚本 ===== -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            const particles = [];
+            const colors = ['rgba(124,92,252,0.6)', 'rgba(245,158,11,0.5)', 'rgba(255,255,255,0.3)'];
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * w;
+                    this.y = Math.random() * h;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = (Math.random() - 0.5) * 0.3;
+                    this.speedY = (Math.random() - 0.5) * 0.3;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.alpha = Math.random() * 0.5 + 0.2;
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    if (this.x < 0) this.x = w;
+                    if (this.x > w) this.x = 0;
+                    if (this.y < 0) this.y = h;
+                    if (this.y > h) this.y = 0;
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fill();
+                }
+            }
+            function init() {
+                for (let i = 0; i < Math.min(100, w / 15); i++) {
+                    particles.push(new Particle());
+                }
+            }
+            function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                // 连线效果
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 100) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = 'rgba(124,92,252,0.08)';
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            window.addEventListener('resize', function() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                particles.length = 0;
+                init();
+            });
+            init();
+            animate();
+        })();
+    </script>
+    <!-- ===== FAQ 手风琴交互 ===== -->
+    <script>
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const q = item.querySelector('.faq-q');
+            q.addEventListener('click', function() {
+                const isOpen = item.classList.contains('open');
+                // 关闭所有
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('open');
+                });
+                // 如果当前是关闭的，则打开
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+    </script>
+    <!-- ===== 结构化数据 JSON-LD ===== -->
+    <script type="application/ld+json">
+        [{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "《肖申克的救赎》中安迪在广播室播放的是什么乐曲？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "播放的是莫扎特歌剧《费加罗的婚礼》中的咏叹调，名为Che soave zeffiretto。安迪冒着被关禁闭的风险播放音乐，囚犯们驻足聆听的镜头成为影史经典。该情节为编剧原创，原著小说中并不存在。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《盗梦空间》结尾陀螺到底停没停？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "诺兰导演刻意模糊处理，陀螺在最后画面仍在旋转随即黑屏。影迷通过观察柯布手指是否戴戒指来判断梦境与现实。诺兰曾回应：对柯布来说那已不重要。该开放结局成为影史经典讨论。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《泰坦尼克号》中露丝的角色有真实原型吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "原型包括实业家约翰·雅各布·阿斯特的妻子Madeleine Tallmadge Astor，同时综合了多位幸存者的经历。卡梅隆创作时虚构了爱情主线，老年露丝形象受记者Elizabeth Shutes日记启发。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《阿甘正传》里阿甘跑步穿越全美的情节有原型吗？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "灵感源自1980年代的慢跑文化热潮，部分场景参考了跑步爱好者Louis Michael Figueroa的事迹。阿甘三次横跨美国的设定为艺术虚构，但继承了美国长途徒步传统，导演泽米吉斯借此象征寻找自我。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《教父》中维托·柯里昂的造型是如何设计的？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "白兰度在口腔塞入棉花改变脸颊线条，化妆师Dick Smith定制老年妆容，压低声音塑造沙哑嗓音，服装组设计宽肩西装让身形更魁梧。整体造型帮助塑造了影史最具代表性的黑手党教父形象。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "《千与千寻》中汤婆婆和钱婆婆有何象征意义？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "双胞胎姐妹代表人性的两极。汤婆婆象征对金钱权力的贪婪，居住在奢华油屋；钱婆婆代表简朴宁静，住在沼底小屋。宫崎骏借此批判泡沫经济下的日本社会，暗喻人生选择与命运。"
+                }
+            }]
+        }, {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "酷客影院精选热播视频",
+            "description": "汇聚热辣滚烫、流浪地球2、满江红、长安三万里等高口碑影视作品，支持高清在线观看。",
+            "thumbnailUrl": ["https://example.com/images/video-cover.jpg"],
+            "uploadDate": "2026-03-01T08:00:00+08:00",
+            "publisher": {
+                "@type": "Organization",
+                "name": "酷客影院"
+            }
+        }, {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "name": "2026年春节档票房成绩单出炉",
+            "description": "今年春节档总票房突破80亿元，创历史同期新高，观影人次达1.6亿。",
+            "datePublished": "2026-02-26",
+            "publisher": {
+                "@type": "Organization",
+                "name": "酷客影院"
+            }
+        }]
+    </script>
+</body>
+</html>
